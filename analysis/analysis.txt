@@ -1,0 +1,78 @@
+INPUT-PROCESS-OUTPUT (IPO) TABLE AND RULES LIST
+Group:  ICT1202 Day Cohort - Group G03
+Case:   Case 13, Version A - Power, Water and Solar Bills
+Client: A landlord who bills tenants
+
+====================================================================
+1. RULES LIST (Case 13, Version A)
+====================================================================
+Rule 1: Valid payment range
+        Amount paid must be a whole number from UGX 5,000 to UGX 500,000
+        (both limits included). Any value outside this range or not a
+        whole number is rejected with a helpful message naming
+        "Amount paid", and no slip is printed.
+
+Rule 2: Fixed service charge (named constant: SERVICE_CHARGE = 2000)
+        Deduct UGX 2,000 from the amount paid first.
+
+Rule 3: Value Added Tax / VAT (named constant: VAT_PERCENT = 18)
+        Calculate 18% of the balance left after the service charge:
+        vat_amount = (after_service * 18) / 100
+        Deduct VAT next to get the energy value.
+
+Rule 4: Energy value
+        energy_value = after_service - vat_amount
+
+Rule 5: Units bought (named constant: UNIT_PRICE = 800)
+        units_kwh = energy_value / 800
+        Whole units only (integer division rounds down).
+
+Rule 6: Extensions added for the client
+        - Receipt reference number: PWR-G03-<amount_paid>
+        - Leftover energy balance: remainder_ugx = energy_value % 800
+          and extra energy value needed for 1 more kWh unit
+        - Token size tier: Small (< 20,000), Standard (20,000-99,999),
+          or Bulk (100,000-500,000)
+
+====================================================================
+2. INPUT-PROCESS-OUTPUT (IPO) TABLE
+====================================================================
+INPUT
+- amount_paid (int): Amount paid by the tenant in whole UGX
+                     (valid range: 5,000 to 500,000 inclusive)
+
+CONSTANTS
+- SERVICE_CHARGE = 2000   (UGX)
+- VAT_PERCENT    = 18     (%)
+- UNIT_PRICE     = 800    (UGX per kWh)
+- MIN_AMOUNT     = 5000   (UGX)
+- MAX_AMOUNT     = 500000 (UGX)
+
+PROCESS
+1. Display program name, client business name, and Group G03.
+2. Read amount_paid as a whole integer.
+3. Validate that amount_paid is a whole number and
+   MIN_AMOUNT <= amount_paid <= MAX_AMOUNT.
+   If invalid, output rejection message naming "Amount paid" and stop.
+4. after_service = amount_paid - SERVICE_CHARGE
+5. vat_amount = (after_service * VAT_PERCENT) / 100
+6. energy_value = after_service - vat_amount
+7. units_kwh = energy_value / UNIT_PRICE (rounds down to whole units)
+8. remainder_ugx = energy_value % UNIT_PRICE
+9. If remainder_ugx > 0, needed_for_next = UNIT_PRICE - remainder_ugx;
+   otherwise needed_for_next = 0.
+10. Classify token tier (Small / Standard / Bulk) from amount_paid.
+
+OUTPUT
+- If invalid: Rejection message naming "Amount paid" (no slip printed).
+- If valid: Aligned prepaid power token slip showing:
+  * Receipt reference number (PWR-G03-<amount_paid>)
+  * Amount paid (UGX)
+  * Service charge (UGX)
+  * Balance after charge (UGX)
+  * VAT 18% (UGX)
+  * Energy value (UGX)
+  * Units (kWh)
+  * Unit rate (UGX)
+  * Leftover energy balance (UGX) & note for next unit
+  * Token tier (Small / Standard / Bulk)
