@@ -1,0 +1,19 @@
+TEST 1 - Header Display Verification
+Screenshot file: test1_header_output.png
+
+What I did:
+- Opened the program
+- Ran it to see the header
+
+What the screen showed:
+PREPAID POWER TOKEN CALCULATOR
+Client: <Nuru Power Billing>
+Group: 03(Day)
+
+Expected Result:
+The header should display correctly with the title, client, and group number.
+
+Actual Result:
+The header displayed exactly as expected.
+
+Result: PASS
