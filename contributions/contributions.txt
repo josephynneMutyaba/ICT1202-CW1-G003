@@ -3,3 +3,10 @@ Part done: Banner, constants, and amount input validation
 File: src/cw1_g03.c
 Details: Added the banner and rate constants, then wrote the code that reads the amount paid and rejects non-numbers and amounts outside 5000 to 500000.
 Date: 22 Dec 2026
+
+
+Name: Munoga Favour VU-BCS-2607-3892-DAY
+Part Done: Writting of pseudocode
+File: design/pseudocode_cw1_case13(FAVOR)
+Details: Added the pseudocodes for the project
+Date: 22 Dec 2026
