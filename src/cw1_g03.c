@@ -1,13 +1,4 @@
 <<<<<<< HEAD
-/*
- * ICT1202-CW1 - Group G03 - Case 13, Version A
- * Prepaid Power Token Calculator (Client: Nuru Power Billing)
- *
- * Deduct the service charge, then 18% VAT on the balance,
- * then buy whole units at UGX 800 per kWh.
- */
-#include <stdio.h> /* printf, fgets, sscanf */
-=======
 #include<stdio.h>
 /*Rates and limits from the test-data sheet*/
 #define SERVICE_CHARGE 2000
