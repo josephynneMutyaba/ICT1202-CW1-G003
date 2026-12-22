@@ -1,0 +1,5 @@
+Name: Mirembe Mercy Kafeero
+Part done: Banner, constants, and amount input validation
+File: src/cw1_g03.c
+Details: Added the banner and rate constants, then wrote the code that reads the amount paid and rejects non-numbers and amounts outside 5000 to 500000.
+Date: 22 Dec 2026
