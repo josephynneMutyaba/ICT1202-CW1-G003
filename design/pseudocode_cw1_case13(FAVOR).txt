@@ -1,0 +1,70 @@
+PSEUDOCODE: (CW1 Case 13 Version A)
+CASE: Power, Water and Solar Bills
+CLIENT: Nuru Power Billing
+GROUP: G03
+
+START
+    CONSTANT SERVICE_CHARGE = 2000
+    CONSTANT VAT_PERCENT = 18
+    CONSTANT UNIT_PRICE = 800
+    CONSTANT MIN_AMOUNT = 5000
+    CONSTANT MAX_AMOUNT = 500000
+    CONSTANT PROGRAM_NAME = "Nuru Power Billing"
+    CONSTANT GROUP_ID = "G03"
+
+    DISPLAY PROGRAM_NAME
+    DISPLAY "Group " + GROUP_ID
+
+    DISPLAY "Enter amount paid (UGX): "
+    INPUT amount_paid
+
+    IF amount_paid is not a whole number THEN
+        DISPLAY "Invalid input: Amount paid must be a whole number in UGX."
+        STOP
+    END IF
+
+    IF amount_paid < MIN_AMOUNT OR amount_paid > MAX_AMOUNT THEN
+        DISPLAY "Invalid input: Amount paid must be between " + MIN_AMOUNT + " and " + MAX_AMOUNT + " UGX."
+        STOP
+    END IF
+
+    after_service = amount_paid - SERVICE_CHARGE
+    vat_amount = (after_service * VAT_PERCENT) / 100
+    energy_value = after_service - vat_amount
+    units_kwh = energy_value / UNIT_PRICE
+    remainder_ugx = energy_value MOD UNIT_PRICE
+
+    IF remainder_ugx > 0 THEN
+        needed_for_next = UNIT_PRICE - remainder_ugx
+    ELSE
+        needed_for_next = 0
+    END IF
+
+    IF amount_paid < 20000 THEN
+        tier = "Small"
+    ELSE IF amount_paid < 100000 THEN
+        tier = "Standard"
+    ELSE
+        tier = "Bulk"
+    END IF
+
+    receipt_ref = "PWR-" + GROUP_ID + "-" + amount_paid
+
+    DISPLAY "Receipt Ref: " + receipt_ref
+    DISPLAY "Amount paid (UGX): " + amount_paid
+    DISPLAY "Service charge (UGX): " + SERVICE_CHARGE
+    DISPLAY "Balance after charge (UGX): " + after_service
+    DISPLAY "VAT 18% (UGX): " + vat_amount
+    DISPLAY "Energy value (UGX): " + energy_value
+    DISPLAY "Units bought (kWh): " + units_kwh
+    DISPLAY "Unit rate (UGX): " + UNIT_PRICE
+    DISPLAY "Leftover energy balance (UGX): " + remainder_ugx
+
+    IF remainder_ugx > 0 THEN
+        DISPLAY "Note: " + needed_for_next + " UGX more buys 1 more kWh."
+    ELSE
+        DISPLAY "Note: No leftover energy."
+    END IF
+
+    DISPLAY "Token tier: " + tier
+END
