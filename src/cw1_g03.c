@@ -1,4 +1,3 @@
-
 #include<stdio.h>
 /*Rates and limits from the test-data sheet*/
 #define SERVICE_CHARGE 2000
