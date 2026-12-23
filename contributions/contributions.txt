@@ -13,3 +13,20 @@ Part Done: Writting of pseudocode
 File: design/pseudocode_cw1_case13(FAVOR)
 Details: Added the pseudocodes for the project
 Date: 22 Dec 2026
+
+
+Name: Nsubuga Ramathan
+Reg. No.: VU-BIT-2607-4568-DAY
+Part Done: Testing of the program
+File: tests/tests.txt, tests/tests1_header_output.png
+Details: Did full testing of src/cw1_g03.c -
+Test 1 Header: PASS - Banner shows correctly
+Test 2 Valid 60000: PASS - Service 2000, VAT 10440, Energy 47560, Units 59 kWh, Leftover 360
+Test 3 Low 4000: PASS - Rejected. Reason: 4000 below minimum 5000, no slip
+Test 4 Invalid ABC: PASS - Rejected. Reason: ABC is not a whole number, no slip
+Verified math for VAT, energy, units and leftover are correct.
+Date: 23 Dec 2026
+Commit: 158cf6b - Add test 3
+Commit: 3ad8e67 - Add full testing -4 tests PASS with reasons
+
+
