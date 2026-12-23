@@ -25,8 +25,14 @@ Test 2 Valid 60000: PASS - Service 2000, VAT 10440, Energy 47560, Units 59 kWh, 
 Test 3 Low 4000: PASS - Rejected. Reason: 4000 below minimum 5000, no slip
 Test 4 Invalid ABC: PASS - Rejected. Reason: ABC is not a whole number, no slip
 Verified math for VAT, energy, units and leftover are correct.
-Date: 23 Dec 2026
+
+Part Done: Personal Test - Row 8
+File: tests/row8_Nsubuga.png
+Details: Tested Amount paid = 4999. Expected: Rejected - Amount must be 5,000 to 500,000 UGX, no slip printed. Result: PASS - Program rejected 4999 correctly.
+Commit: 42071c3 - Add Row 8 Personal test - 4999 below minimum
+
 Commit: 158cf6b - Add test 3
 Commit: 3ad8e67 - Add full testing -4 tests PASS with reasons
+Date: 23 Dec 2026
 
 
