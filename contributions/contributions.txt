@@ -1,8 +1,11 @@
 Name: Mirembe Mercy Kafeero
-Part done: Banner, constants, and amount input validation
-File: src/cw1_g03.c
-Details: Added the banner and rate constants, then wrote the code that reads the amount paid and rejects non-numbers and amounts outside 5000 to 500000.
-Date: 22 Dec 2026
+Reg. No.: VU-BCD-2607-4441-DAY
+Role: Program code(c)
+Work done: 
+ -Wrote the banner and the rate and limit constants in src/cw1_g03.c
+ -Added the amount input and validation (whole number only, UGX 5,000 to 500,000) that rejects bad input and prints no slip.
+ -Updated cw1_g03.c and removed the unused design.txt file.
+ -Resolved the merge conflicts and macros in cw1_g03.c after the team's changes were combined.
 
 
 Name: Munoga Favour VU-BCS-2607-3892-DAY
