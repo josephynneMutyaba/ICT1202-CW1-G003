@@ -1,0 +1,34 @@
+DESIGN DECISIONS LOG
+Group: G03 (Day)
+Case 13, Version A: Prepaid Power Token
+Client: Nuru Power Billing
+
+1.How to store money amounts
+We chose int, in whole shillings (UGX)
+We also considered: float or double
+Why: UGX has no cents, and every test row on the sheet gives a whole number of shillings. Using int avoids rounding errors on the slip and matches the test-data sheet rule that all money is stored in int.
+
+2. When to validate the amount paid
+We chose validate the input immediately after reading it, before doing any calculations
+We also considered: Calculating first and checking the result at the end
+Why: Test rows 8 and 9 require the program to reject impossible input (4999 and 500001) with a helpful message that names the wrong input, and to print no slip. Validating first prevents any partial or wrong slip from being printed and avoids crashing.
+
+3. How to read the input without crashing on text
+We chose fgets to read a line, then sscanf with "%9d %c" to check that it is a whole number with no extra characters
+We also considered: plain scanf("%d", &amount_paid)
+Why: Our tester tested "ABC" and found that plain scanf would fail or leave junk in the input buffer. Using fgets and sscanf lets us reject non-whole numbers cleanly, print the rejection message, and exit without crashing.
+
+4. How to round units (kWh)
+We chose integer division energy_value / PRICE_PER_UNIT, which rounds down
+We also considered: rounding to the nearest unit or using floating point
+Why: The test-data sheet explicitly states that Case 13 units are whole units, rounded down. Row 2 (10000 UGX) gives 6560 / 800 = 8 units (not 8.2), and integer division matches the expected output exactly.
+
+5. How to handle rates and limits
+We chose named constants using #define (SERVICE_CHARGE, VAT_PERCENT, PRICE_PER_UNIT, MIN_AMOUNT, MAX_AMOUNT)
+We also considered: typing the numbers directly into the formulas or using variables
+Why: The brief requires every rate and limit from the test-data sheet to be stored as a named constant. Named constants make the code readable, prevent magic numbers, and make it easy to check our values against the sheet.
+
+6. Receipt format and own extensions
+We chose a lined-up receipt using %-20s and %10d, plus three client-valued extensions: a receipt reference (PWR-G03-amount), a token tier label (Small / Standard / Bulk), and a leftover balance with a note on how much more buys 1 kWh
+We also considered: printing only the required totals with no extra lines
+Why: The brief awards marks for two or three working extensions that a client would value. A receipt reference helps the client track a transaction, the tier label helps the tenant understand their purchase size, and the leftover balance note is useful for the next top-up. All extensions work without breaking the required expected values on rows 0 to 9.
