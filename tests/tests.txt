@@ -17,3 +17,16 @@ Actual Result:
 The header displayed exactly as expected.
 
 Result: PASS
+
+
+Test 1 - Header: PASS - Shows PREPAID POWER TOKEN CALCULATOR, Nuru Power Billing, G03
+
+Test 2 - Valid 60000: PASS - Service 2000, VAT 10440, Energy 47560, Units 59 kWh, Leftover 360
+
+Test 3 - Low 4000: PASS - Rejected. Reason: 4000 is below minimum 5000 UGX, so no calculation, no slip printed.
+
+Test 4 - Invalid ABC: PASS - Rejected. Reason: ABC is not a whole number, so program cannot calculate VAT/units, no slip printed.
+
+Tester: Nsubuga Ramathan VU-BIT-2607-4568-DAY, Date: 23 Dec 2026
+
+
