@@ -52,5 +52,16 @@ commit: 7c8a02e
 Commit: c4581f5
 Commit: 8159b14
 
+Name: ByaruhangaArnold
 
+Reg. number: VU-BSF-2607-0190-DAY
+
+Role: Problem Analyst
+
+What I produced:
+- Data Dictionary documenting the data elements used in the coursework.
+- Traceability documentation showing the relationship between the requirements and the corresponding design elements.
+
+My main commits (short commit IDs):
+- ce18a07 – Added Data Dictionary and Traceability documentation.
 
