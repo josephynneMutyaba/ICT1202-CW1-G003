@@ -1,8 +1,11 @@
 Name: Mirembe Mercy Kafeero
-Part done: Banner, constants, and amount input validation
-File: src/cw1_g03.c
-Details: Added the banner and rate constants, then wrote the code that reads the amount paid and rejects non-numbers and amounts outside 5000 to 500000.
-Date: 22 Dec 2026
+Reg. No.: VU-BCD-2607-4441-DAY
+Role: Program code(c)
+Work done: 
+ -Wrote the banner and the rate and limit constants in src/cw1_g03.c
+ -Added the amount input and validation (whole number only, UGX 5,000 to 500,000) that rejects bad input and prints no slip.
+ -Updated cw1_g03.c and removed the unused design.txt file.
+ -Resolved the merge conflicts and macros in cw1_g03.c after the team's changes were combined.
 
 
 Name: Munoga Favour VU-BCS-2607-3892-DAY
@@ -10,3 +13,26 @@ Part Done: Writting of pseudocode
 File: design/pseudocode_cw1_case13(FAVOR)
 Details: Added the pseudocodes for the project
 Date: 22 Dec 2026
+
+
+Name: Nsubuga Ramathan
+Reg. No.: VU-BIT-2607-4568-DAY
+Part Done: Testing of the program
+File: tests/tests.txt, tests/tests1_header_output.png
+Details: Did full testing of src/cw1_g03.c -
+Test 1 Header: PASS - Banner shows correctly
+Test 2 Valid 60000: PASS - Service 2000, VAT 10440, Energy 47560, Units 59 kWh, Leftover 360
+Test 3 Low 4000: PASS - Rejected. Reason: 4000 below minimum 5000, no slip
+Test 4 Invalid ABC: PASS - Rejected. Reason: ABC is not a whole number, no slip
+Verified math for VAT, energy, units and leftover are correct.
+
+Part Done: Personal Test - Row 8
+File: tests/row8_Nsubuga.png
+Details: Tested Amount paid = 4999. Expected: Rejected - Amount must be 5,000 to 500,000 UGX, no slip printed. Result: PASS - Program rejected 4999 correctly.
+Commit: 42071c3 - Add Row 8 Personal test - 4999 below minimum
+
+Commit: 158cf6b - Add test 3
+Commit: 3ad8e67 - Add full testing -4 tests PASS with reasons
+Date: 23 Dec 2026
+
+
