@@ -1,0 +1,64 @@
+DATA DICTIONARY & REQUIREMENTS-TO-TEST TRACEABILITY MATRIX
+Course: ICT 1202 Programming Fundamentals, Coursework One
+Group:  Day Cohort - Group G03
+Case:   Case 13, Version A - Power, Water and Solar Bills
+Client: Nuru Power Billing (Landlord utility billing)
+Prepared by: ByaruhangaArnold VU-BSF-2607-0190-DAY 
+
+====================================================================
+1. DATA DICTIONARY (Matches Final src/cw1_g03.c)
+====================================================================
+Name             | Kind     | Type         | Value / Range         | Purpose
+-----------------+----------+--------------+-----------------------+------------------------------------------
+SERVICE_CHARGE   | #define  | macro (int)  | 2000 (UGX)            | Fixed fee deducted from amount paid first
+VAT_PERCENT      | #define  | macro (int)  | 18 (%)                | VAT rate applied after service charge
+UNIT_PRICE       | #define  | macro (int)  | 800 (UGX/kWh)         | Cost of 1 whole electricity unit
+MIN_AMOUNT       | #define  | macro (int)  | 5000 (UGX)            | Smallest allowed payment (inclusive)
+MAX_AMOUNT       | #define  | macro (int)  | 500000 (UGX)          | Largest allowed payment (inclusive)
+STANDARD_FROM    | #define  | macro (int)  | 20000 (UGX)           | Minimum payment for Standard token tier
+BULK_FROM        | #define  | macro (int)  | 100000 (UGX)          | Minimum payment for Bulk token tier
+line[64]         | Variable | char[64]     | Up to 63 chars + '\0' | Holds raw input line read by fgets()
+extra            | Variable | char         | Any trailing char     | Catches decimals/text after the integer
+amount_paid      | Variable | int          | 5000 to 500000        | Validated payment entered by the tenant
+after_service    | Variable | int          | 3000 to 498000        | Balance remaining after service charge
+vat_amount       | Variable | int          | 540 to 89640          | 18% VAT deducted from after_service
+energy_value     | Variable | int          | 2460 to 408360        | Amount available to buy power units
+units_kwh        | Variable | int          | 3 to 510              | Whole kWh units bought (rounded down)
+remainder_ugx    | Variable | int          | 0 to 799 (UGX)        | Leftover energy value after whole units
+needed_for_next  | Variable | int          | 0 to 799 (UGX)        | Extra energy value needed for 1 more kWh
+tier             | Variable | const char * | Small/Standard/Bulk   | Token tier label (extension)
+
+====================================================================
+2. REQUIREMENTS-TO-TEST TRACEABILITY MATRIX
+====================================================================
+Req ID | Requirement / Rule                              | Checked By              | Status
+-------+-------------------------------------------------+-------------------------+----------
+R1     | Banner shows program, Nuru Power Billing & G03  | Rows 0-7 (startup)      | [x] Pass
+R2     | Prompts clearly for Amount paid (UGX)           | Rows 0-9                | [x] Pass
+R3     | Rejects payment below 5,000 (names input)       | Row 8 (4,999 UGX)       | [x] Pass
+R4     | Rejects payment above 500,000 (names input)     | Row 9 (500,001 UGX)     | [x] Pass
+R5     | Rejects text, decimals, 0 & negatives cleanly   | "abc", 10000.50, 0, neg | [x] Pass
+R6     | Deducts UGX 2,000 service charge first          | Rows 0-7                | [x] Pass
+R7     | Calculates 18% VAT on remaining balance         | Rows 0-7                | [x] Pass
+R8     | Calculates energy value (after SC and VAT)      | Rows 0-7                | [x] Pass
+R9     | Whole kWh units rounded down (UGX 800/kWh)      | Row 2 (10,000 -> 8)     | [x] Pass
+R10    | Boundary values work (min & max inclusive)      | Row 0 & Row 7           | [x] Pass
+R11    | Extension: receipt ref. PWR-G03-<amount_paid>   | Rows 0-7                | [x] Pass
+R12    | Extension: leftover balance & next-unit note    | Rows 0-7                | [x] Pass
+R13    | Extension: token tier label on receipt slip     | Rows 0, 3, 5            | [x] Pass
+
+====================================================================
+3. FULL VERIFICATION TABLE (Verified Against Final src/cw1_g03.c)
+====================================================================
+Row | Input   | Expected SC | Expected VAT | Expected EV | Expected Units | Tier     | Match?
+----+---------+-------------+--------------+-------------+----------------+----------+-------
+0   |   5,000 |       2,000 |          540 |       2,460 |              3 | Small    | [x]
+1   |   7,000 |       2,000 |          900 |       4,100 |              5 | Small    | [x]
+2   |  10,000 |       2,000 |        1,440 |       6,560 |              8 | Small    | [x]
+3   |  20,000 |       2,000 |        3,240 |      14,760 |             18 | Standard | [x]
+4   |  50,000 |       2,000 |        8,640 |      39,360 |             49 | Standard | [x]
+5   | 100,000 |       2,000 |       17,640 |      80,360 |            100 | Bulk     | [x]
+6   | 250,000 |       2,000 |       44,640 |     203,360 |            254 | Bulk     | [x]
+7   | 500,000 |       2,000 |       89,640 |     408,360 |            510 | Bulk     | [x]
+8   |   4,999 | Rejected    | -            | -           | -              | -        | [x]
+9   | 500,001 | Rejected    | -            | -           | -              | -        | [x]

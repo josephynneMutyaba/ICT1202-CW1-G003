@@ -17,6 +17,8 @@ Date: 22 Dec 2026
 
 Name: Nsubuga Ramathan
 Reg. No.: VU-BIT-2607-4568-DAY
+What i produced;
+
 Part Done: Testing of the program
 File: tests/tests.txt, tests/tests1_header_output.png
 Details: Did full testing of src/cw1_g03.c -
@@ -25,15 +27,20 @@ Test 2 Valid 60000: PASS - Service 2000, VAT 10440, Energy 47560, Units 59 kWh, 
 Test 3 Low 4000: PASS - Rejected. Reason: 4000 below minimum 5000, no slip
 Test 4 Invalid ABC: PASS - Rejected. Reason: ABC is not a whole number, no slip
 Verified math for VAT, energy, units and leftover are correct.
-
 Part Done: Personal Test - Row 8
 File: tests/row8_Nsubuga.png
 Details: Tested Amount paid = 4999. Expected: Rejected - Amount must be 5,000 to 500,000 UGX, no slip printed. Result: PASS - Program rejected 4999 correctly.
-Commit: 42071c3 - Add Row 8 Personal test - 4999 below minimum
-
-Commit: 158cf6b - Add test 3
-Commit: 3ad8e67 - Add full testing -4 tests PASS with reasons
+Commit ID: 42071c3 - Add Row 8 Personal test - 4999 below minimum
+Commit ID: 158cf6b - Add test 3
+Commit ID: 3ad8e67 - Add full testing -4 tests PASS with reasons
 Date: 23 Dec 2026
+Part Done: Testing - Rows 5, 6, 7
+Files: tests/row5.png, tests/row6.png, tests/row7.png
+Details: Row 5 Amount 100000 - Service 2000, VAT 17640, Energy 80360 PASS. Row 6 Amount 250000 - Service 2000, VAT 44640, Energy 203360 PASS. Row 7 Amount 500000 - Service 2000, VAT 89640, Energy 408360 PASS.
+Commit ID: e4f087e - Add row 5 6 7 testing by Nsubuga Ramathan
+Date: 24 Dec 2026
+
+
 
 Name: NABAHWANA KAUTHARAH
 Reg. number: VU-BCD-2607-3234-DAY
@@ -52,5 +59,16 @@ commit: 7c8a02e
 Commit: c4581f5
 Commit: 8159b14
 
+Name: ByaruhangaArnold
 
+Reg. number: VU-BSF-2607-0190-DAY
+
+Role: Problem Analyst
+
+What I produced:
+- Data Dictionary documenting the data elements used in the coursework.
+- Traceability documentation showing the relationship between the requirements and the corresponding design elements.
+
+My main commits (short commit IDs):
+- ce18a07 – Added Data Dictionary and Traceability documentation.
 
