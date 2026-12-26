@@ -1,0 +1,17 @@
+Name:         Muzoora Elvis Nyesigire
+
+Reg. number:  VU-BCD-2607-0682-DAY
+
+Role:         Problem analyst
+
+What I produced:
+
+  - Case 13, Version A rules list, named constants, and IPO summary (analysis/analysis.txt)
+  - Formatted Input-Process-Output table PDF for Nuru Power Billing (analysis/ipo_table.pdf)
+  - Personal test row 2 screenshot for 10,000 UGX (tests/row2_Muzoora.jpeg)
+
+My main commits (short commit IDs):
+  ca7c638  Add IPO table and rules list for Case 13 Version A
+  eb2d091  Add IPO table PDFfor case 13 version A by Muzoora Elvis.N.
+  50b4929  Add personal test 2 screenshot by Muzoora Elvis.N.
+
