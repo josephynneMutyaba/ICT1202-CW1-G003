@@ -9,7 +9,7 @@ Work done:
 
 
 Name: Munoga Favour VU-BCS-2607-3892-DAY
-Part Done: Writting of pseudocode
+Part Done: Writting of pseudocode, and personal test row 2.
 File: design/pseudocode_cw1_case13(FAVOR)
 Details: Added the pseudocodes for the project
 Date: 22 Dec 2026
